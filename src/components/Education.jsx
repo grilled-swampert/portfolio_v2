@@ -1,12 +1,11 @@
 import { education } from "../content";
+import SplitText from "./SplitText";
 
 export default function Education() {
   return (
     <section aria-labelledby="edu-title" className="wrap py-16 sm:py-24">
       <div className="grid gap-8 md:grid-cols-[1fr_2fr]">
-        <h2 id="edu-title" className="text-4xl font-semibold sm:text-5xl">
-          Education
-        </h2>
+        <SplitText id="edu-title" className="text-4xl font-semibold sm:text-5xl" text="Education" />
         <div>
           <h3 className="text-2xl font-semibold">{education.org}</h3>
           <p className="mt-1">{education.degree}, {education.years}</p>

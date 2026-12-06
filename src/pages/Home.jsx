@@ -1,3 +1,5 @@
+import { useEffect, useRef } from "react";
+import { usePageMotion } from "../lib/usePageMotion";
 import Hero from "../components/Hero";
 import Patch from "../components/Patch";
 import About from "../components/About";
@@ -7,8 +9,13 @@ import Education from "../components/Education";
 import Contact from "../components/Contact";
 
 export default function Home() {
+  const scope = useRef(null);
+  usePageMotion(scope);
+  useEffect(() => {
+    document.title = "Swapnil Ranadive (crisplettuce): AI and backend engineer";
+  }, []);
   return (
-    <>
+    <div ref={scope}>
       <Hero />
       <Patch />
       <About />
@@ -16,6 +23,6 @@ export default function Home() {
       <FeaturedProjects />
       <Education />
       <Contact />
-    </>
+    </div>
   );
 }

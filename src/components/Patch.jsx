@@ -1,6 +1,8 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import WaterdropIcon from "~icons/solar/waterdrop-bold-duotone";
 import { getCount, hitCount } from "../lib/counters";
+import { gsap, MOTION_OK } from "../lib/motion";
+import SplitText from "./SplitText";
 
 const KEY = "total-clicks"; // kept from the old CLICK ME counter
 const LOCAL_KEY = "patch:my-waterings";
@@ -19,6 +21,32 @@ export default function Patch() {
       live = false;
     };
   }, []);
+
+  // The first time the total arrives, count up to it as the card scrolls in.
+  const [shown, setShown] = useState(null);
+  const numRef = useRef(null);
+  const counted = useRef(false);
+  useEffect(() => {
+    if (total === null) return;
+    if (counted.current || !window.matchMedia(MOTION_OK).matches) {
+      setShown(total);
+      return;
+    }
+    counted.current = true;
+    const proxy = { v: 0 };
+    setShown(0);
+    const tween = gsap.to(proxy, {
+      v: total,
+      duration: 1.4,
+      ease: "power2.out",
+      onUpdate: () => setShown(Math.round(proxy.v)),
+      scrollTrigger: { trigger: numRef.current, start: "top 85%", once: true },
+    });
+    return () => {
+      tween.scrollTrigger?.kill();
+      tween.kill();
+    };
+  }, [total]);
 
   async function water() {
     setStatus("watering");
@@ -39,9 +67,7 @@ export default function Patch() {
     <section aria-labelledby="patch-title" className="wrap py-20 sm:py-28">
       <div className="grid gap-10 md:grid-cols-[1.2fr_1fr] md:items-end">
         <div>
-          <h2 id="patch-title" className="text-4xl font-semibold sm:text-5xl">
-            Tend the patch
-          </h2>
+          <SplitText id="patch-title" className="text-4xl font-semibold sm:text-5xl" text="Tend the patch" />
           <p className="mt-4 max-w-measure text-lg text-stem/80">
             Everyone who visits waters the same patch of lettuce. Add yours, and
             it counts for everyone who comes after you.
@@ -49,8 +75,8 @@ export default function Patch() {
         </div>
 
         <div className="rounded-[2rem] bg-stem p-8 text-heart">
-          <p className="font-display text-6xl font-semibold tabular-nums" aria-live="polite">
-            {total === null ? "—" : total.toLocaleString()}
+          <p ref={numRef} className="font-display text-6xl font-semibold tabular-nums">
+            {shown === null ? "—" : shown.toLocaleString()}
           </p>
           <p className="mt-1 text-heart/70">waterings so far</p>
 

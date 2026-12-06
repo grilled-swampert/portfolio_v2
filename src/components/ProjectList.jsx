@@ -3,12 +3,18 @@ import ArrowUpRightIcon from "~icons/solar/arrow-right-up-linear";
 
 export default function ProjectList({ items }) {
   return (
-    <ul className="divide-y divide-stem/15 border-y border-stem/15">
+    <ul className="border-b border-stem/15">
       {items.map((p) => (
-        <li
-          key={p.slug}
-          className="grid gap-4 py-10 md:grid-cols-[1fr_1.3fr] md:gap-12"
-        >
+        <li key={p.slug} data-row className="relative">
+          <span
+            data-rule
+            aria-hidden="true"
+            className="absolute inset-x-0 top-0 h-px origin-left bg-stem/15"
+          />
+          <div
+            data-unfurl
+            className="grid gap-4 py-10 md:grid-cols-[1fr_1.3fr] md:gap-12"
+          >
           <div>
             <h3 className="text-3xl font-semibold leading-tight sm:text-4xl">
               {p.name}
@@ -47,6 +53,7 @@ export default function ProjectList({ items }) {
                 </a>
               )}
             </div>
+          </div>
           </div>
         </li>
       ))}

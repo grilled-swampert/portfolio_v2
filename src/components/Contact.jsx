@@ -2,6 +2,7 @@ import { useState } from "react";
 import emailjs from "@emailjs/browser";
 import LetterIcon from "~icons/solar/letter-linear";
 import { person } from "../content";
+import SplitText from "./SplitText";
 
 const SERVICE = import.meta.env.VITE_EMAIL_SERVICE_ID;
 const TEMPLATE = import.meta.env.VITE_EMAIL_TEMPLATE_ID;
@@ -38,9 +39,7 @@ export default function Contact() {
     <section id="contact" aria-labelledby="contact-title" className="bg-rib/40">
       <div className="wrap grid gap-12 py-20 sm:py-28 md:grid-cols-2">
         <div>
-          <h2 id="contact-title" className="text-5xl font-semibold sm:text-6xl">
-            Say hello
-          </h2>
+          <SplitText id="contact-title" className="text-5xl font-semibold sm:text-6xl" text="Say hello" />
           <p className="mt-5 max-w-measure text-lg">
             I&rsquo;m open to full-time roles and interesting projects. Email
             is fastest.

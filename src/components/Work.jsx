@@ -1,15 +1,20 @@
 import { work } from "../content";
+import SplitText from "./SplitText";
 
 // Growth rings: newest role is the outer ring. Phase 2 grows them on scroll.
 export default function Work() {
   return (
     <section id="work" aria-labelledby="work-title" className="bg-stem text-heart">
       <div className="wrap py-20 sm:py-28">
-        <h2 id="work-title" className="text-4xl font-semibold sm:text-5xl">
-          Work
-        </h2>
+        <SplitText id="work-title" className="text-4xl font-semibold sm:text-5xl" text="Work" />
 
-        <ol className="mt-14 space-y-16">
+        <ol className="relative mt-14 space-y-16">
+          {/* The stem the rings grow along; it lengthens as you scroll. */}
+          <span
+            data-stem
+            aria-hidden="true"
+            className="absolute bottom-0 left-7 top-7 hidden w-px origin-top bg-rib/30 md:block"
+          />
           {work.map((job, i) => (
             <li
               key={job.id}
@@ -18,7 +23,8 @@ export default function Work() {
               <div className="flex items-start gap-4 md:flex-col">
                 <span
                   aria-hidden="true"
-                  className="relative grid h-14 w-14 shrink-0 place-items-center rounded-full border border-rib/40"
+                  data-rings
+                  className="relative grid h-14 w-14 shrink-0 place-items-center rounded-full border border-rib/40 bg-stem"
                 >
                   {Array.from({ length: work.length - i }).map((_, r) => (
                     <span

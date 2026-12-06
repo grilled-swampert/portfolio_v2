@@ -63,3 +63,16 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Word masks for heading reveals. Words are fully visible until GSAP runs. */
+.split-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  /* room for descenders so the mask doesn't clip g, y, p */
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+.split-word {
+  display: inline-block;
+}
