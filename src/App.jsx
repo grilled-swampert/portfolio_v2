@@ -1,103 +1,55 @@
-import React, { useEffect, useState, useRef } from "react";
-import { BrowserRouter, Route, Routes } from "react-router-dom";
-import walkingGif from "./assets/red_walk.gif";
-import idlePng from "./assets/idle.gif";
+import { useEffect } from "react";
+import {
+  BrowserRouter,
+  Navigate,
+  Route,
+  Routes,
+  useLocation,
+} from "react-router-dom";
+import SiteHeader from "./components/SiteHeader";
+import SiteFooter from "./components/SiteFooter";
 import Home from "./pages/Home";
-import Privacy from "./pages/Privacy";
-import Blog from "./pages/Blog";
-import Projects from "./pages/Projects";
-import { Contact } from "lucide-react";
-import ContactLayout from "./pages/ContactLayout";
+import ProjectsPage from "./pages/ProjectsPage";
+import NotFound from "./pages/NotFound";
 
-const App = () => {
-  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
-  const [followerPos, setFollowerPos] = useState({ x: 0, y: 0 });
-  const [isMoving, setIsMoving] = useState(false);
-  const [facingLeft, setFacingLeft] = useState(false);
-
-  const followerRef = useRef({ x: 0, y: 0 });
-  const prevXRef = useRef(0);
-  const rafRef = useRef();
-
+function ScrollManager() {
+  const { pathname, hash } = useLocation();
   useEffect(() => {
-    const handleMouseMove = (e) => {
-      setMousePos({ x: e.clientX, y: e.clientY });
+    if (hash) {
+      const el = document.getElementById(decodeURIComponent(hash.slice(1)));
+      if (el) {
+        el.scrollIntoView();
+        return;
+      }
+    }
+    window.scrollTo(0, 0);
+  }, [pathname, hash]);
+  return null;
+}
 
-      if (e.clientX < prevXRef.current) setFacingLeft(true);
-      else if (e.clientX > prevXRef.current) setFacingLeft(false);
-
-      prevXRef.current = e.clientX;
-    };
-
-    document.addEventListener("mousemove", handleMouseMove);
-    return () => document.removeEventListener("mousemove", handleMouseMove);
-  }, []);
-
-  useEffect(() => {
-    const animate = () => {
-      const dx = mousePos.x - followerRef.current.x;
-      const dy = mousePos.y - followerRef.current.y;
-      const distance = Math.hypot(dx, dy);
-
-      setIsMoving(distance > 2);
-
-      followerRef.current.x += dx * 0.05;
-      followerRef.current.y += dy * 0.05;
-
-      setFollowerPos({
-        x: followerRef.current.x,
-        y: followerRef.current.y,
-      });
-
-      rafRef.current = requestAnimationFrame(animate);
-    };
-
-    rafRef.current = requestAnimationFrame(animate);
-    return () => cancelAnimationFrame(rafRef.current);
-  }, [mousePos]);
-
+export default function App() {
   return (
     <BrowserRouter>
-      {/* Apply cursor-none globally by wrapping the app */}
-      <div className="min-h-screen cursor-none bg-black text-white">
-        {/* Custom cursor dot */}
-        <div
-          className="fixed z-[9998] h-5 w-5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white pointer-events-none"
-          style={{
-            left: `${mousePos.x}px`,
-            top: `${mousePos.y}px`,
-          }}
-        />
-
-        {/* Routes area */}
-        <div className="flex items-center justify-center text-4xl">
-          <Routes>
-            <Route path="*" element={<Home />} />
-            <Route path="/privacy" element={<Privacy />} />
-            <Route path="/blog" element={<Blog />} />
-            <Route path="/projects" element={<Projects />} />
-            <Route path="/contact" element={<ContactLayout />} />
-          </Routes>
-        </div>
-
-        {/* Character follower */}
-        <div
-          className="fixed z-[9999] h-20 w-20 -translate-x-1/2 -translate-y-1/2 pointer-events-none"
-          style={{
-            left: `${followerPos.x}px`,
-            top: `${followerPos.y}px`,
-            transform: `translate(-50%, -50%) scaleX(${facingLeft ? 1 : -1})`,
-          }}
-        >
-          <img
-            src={isMoving ? walkingGif : idlePng}
-            alt="Among Us Crewmate"
-            className="h-full w-full object-contain"
+      <ScrollManager />
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-heart focus:px-4 focus:py-2 focus:text-stem"
+      >
+        Skip to content
+      </a>
+      <SiteHeader />
+      <main id="main">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/projects" element={<ProjectsPage />} />
+          <Route
+            path="/contact"
+            element={<Navigate to={{ pathname: "/", hash: "#contact" }} replace />}
           />
-        </div>
-      </div>
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </main>
+      <SiteFooter />
     </BrowserRouter>
   );
-};
-
-export default App;
+}

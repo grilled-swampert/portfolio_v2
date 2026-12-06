@@ -1,24 +1,21 @@
-import React from "react";
-import Navbar from "../components/Navbar";
-import Introduction from "../components/Introduction";
-import Clickables01 from "../components/Clickables01";
-import History from "../components/History";
-import FooterBar from "../components/FooterBar";
-import ProjectSection from "../components/ProjectSection";
+import Hero from "../components/Hero";
+import Patch from "../components/Patch";
+import About from "../components/About";
+import Work from "../components/Work";
+import FeaturedProjects from "../components/FeaturedProjects";
+import Education from "../components/Education";
+import Contact from "../components/Contact";
 
-const Home = () => {
+export default function Home() {
   return (
-    <div className=" bg-black text-white flex flex-col overflow-x-hidden">
-      <Navbar />
-      <main className="flex-1 min-w-5xl pt-24">
-        <Introduction />
-        <Clickables01 />
-        <History />
-        <ProjectSection />
-      </main>
-      <FooterBar />
-    </div>
+    <>
+      <Hero />
+      <Patch />
+      <About />
+      <Work />
+      <FeaturedProjects />
+      <Education />
+      <Contact />
+    </>
   );
-};
-
-export default Home;
+}
