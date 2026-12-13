@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Patch: papercraft test (dev only)</title>
+<style>
+  html, body { margin: 0; background: #2b2118; }
+  /* the walk: the diorama is fixed behind a tall page; scrolling the page walks the lane */
+  canvas { position: fixed !important; inset: 0 !important; left: 0 !important; top: 0 !important; display: block; }
+  .track { height: 900vh; }
+</style>
+</head>
+<body>
+<div class="track" aria-hidden="true"></div>
+<!-- Dev-only workbench for the hero diorama: /papercraft-test.html (the walk; ?u=0..1 holds a point on it), ?test (test cards), ?diag=key (key light alone).
+     Not part of the production build (Vite only builds index.html). -->
+<script type="module" src="/src/papercraft/patch-scene.js"></script>
+<!-- ?frame=T: for headless captures, replay from flat on the fixed clock and hold at T seconds (the skill's
+     restart(); step(T)), since a headless browser shoots before the cards have risen on their own -->
+<script type="module">
+  const T = Number(new URLSearchParams(location.search).get("frame"));
+  if (T) {
+    const wait = () => (window.__papercraft?.ready ? (__papercraft.restart(), __papercraft.step(T), __papercraft.resume()) : setTimeout(wait, 50));
+    wait();
+  }
+</script>
+<!-- ?bench: scroll the whole walk over 12 s on the real clock and log frame times to the console as BENCH {...} -->
+<script type="module">
+  if (new URLSearchParams(location.search).has("bench")) {
+    const wait = () => (window.__papercraft?.ready ? run() : setTimeout(wait, 50));
+    async function run() {
+      await new Promise((r) => setTimeout(r, 2500));
+      const max = document.documentElement.scrollHeight - innerHeight, gl = __papercraft.renderer?.getContext?.();
+      const dbg = gl?.getExtension("WEBGL_debug_renderer_info");
+      const times = [], t0 = performance.now(), D = 12000;
+      let last = t0;
+      await new Promise((done) => {
+        const f = (now) => {
+          times.push(now - last); last = now;
+          const k = (now - t0) / D;
+          scrollTo(0, max * Math.min(1, k));
+          k < 1.08 ? requestAnimationFrame(f) : done();
+        };
+        requestAnimationFrame(f);
+      });
+      times.shift();
+      const s = times.slice().sort((a, b) => a - b), q = (p) => s[Math.floor(p * (s.length - 1))];
+      console.log("BENCH " + JSON.stringify({ size: [innerWidth, innerHeight], dpr: devicePixelRatio, gpu: dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : "?",
+        frames: times.length, fps: +(1000 / (times.reduce((a, b) => a + b, 0) / times.length)).toFixed(1), p50ms: +q(0.5).toFixed(1), p95ms: +q(0.95).toFixed(1), maxms: +s[s.length - 1].toFixed(1), buildMs: __papercraft.buildMs }));
+    }
+    wait();
+  }
+</script>
+</body>
+</html>

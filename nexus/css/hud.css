@@ -1,0 +1,339 @@
+/* HUD: four quiet corners around the city */
+.hud {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s var(--ease);
+}
+.hud.is-in {
+  opacity: 1;
+}
+.hud > * {
+  position: absolute;
+  pointer-events: auto;
+}
+
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text-dim);
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s, background 0.15s;
+}
+.icon-btn:hover {
+  color: var(--text);
+  border-color: var(--text-dim);
+}
+.icon-btn:active {
+  background: var(--elevated);
+}
+
+/* top left: identity */
+.hud__tl {
+  top: 16px;
+  left: 16px;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 10px 14px 10px 10px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+.brand {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  width: 36px;
+  height: 36px;
+}
+.brand svg {
+  width: 36px;
+  height: 36px;
+  display: block;
+}
+.brand__name {
+  font-size: 12px;
+  color: var(--text);
+}
+.brand__sub {
+  font-size: 12px;
+  color: var(--text-dim);
+  margin-top: 1px;
+}
+.hud__where {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--text);
+}
+.hud__where i {
+  width: 8px;
+  height: 8px;
+  background: var(--accent);
+  flex: none;
+}
+
+/* top right: stats */
+.hud__tr {
+  top: 16px;
+  right: 16px;
+  display: flex;
+  align-items: stretch;
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+.stat {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  padding: 8px 12px;
+  background: var(--surface-solid);
+}
+.stat__k {
+  font-family: var(--font-pixel);
+  font-size: 7px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+.stat__v {
+  font-size: 15px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.stat__v--live {
+  color: var(--warm);
+}
+.meter {
+  display: flex;
+  gap: 2px;
+  height: 10px;
+  align-items: stretch;
+}
+.meter i {
+  width: 5px;
+  background: var(--ok);
+}
+.meter .m-construction {
+  background: repeating-linear-gradient(180deg, var(--build) 0 2px, #6b4520 2px 4px);
+}
+.meter .m-planned {
+  background: transparent;
+  outline: 1px dashed var(--plan);
+  outline-offset: -1px;
+}
+.meter .m-archived {
+  background: var(--archive);
+}
+.hud__palette {
+  width: auto;
+  height: auto;
+  gap: 8px;
+  padding: 0 12px;
+  display: inline-flex;
+  align-items: center;
+  border: 0;
+  background: var(--surface-solid);
+}
+.hud__palette kbd {
+  font: 11px var(--font-ui);
+  color: var(--text-dim);
+  border: 1px solid var(--line);
+  border-bottom-width: 2px;
+  padding: 1px 5px;
+  border-radius: 2px;
+}
+
+/* bottom left: navigation */
+.hud__bl {
+  left: 16px;
+  bottom: calc(16px + var(--safe-b));
+  display: flex;
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+.hud-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 64px;
+  height: 56px;
+  padding: 0 10px;
+  border: 0;
+  background: var(--surface-solid);
+  color: var(--text-dim);
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.15s, background 0.15s;
+}
+.hud-btn:hover,
+.hud-btn:focus-visible {
+  color: var(--text);
+  background: var(--elevated);
+}
+.hud-btn .icon {
+  width: 18px;
+  height: 18px;
+}
+
+/* bottom right: minimap and camera tools */
+.hud__br {
+  right: 16px;
+  bottom: calc(16px + var(--safe-b));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+.minimap {
+  padding: 6px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+.minimap canvas {
+  display: block;
+  width: 220px;
+  height: auto;
+  image-rendering: pixelated;
+}
+.toolbar {
+  display: flex;
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+.toolbar .icon-btn {
+  border: 0;
+  background: var(--surface-solid);
+  width: 42px;
+  height: 42px;
+}
+
+/* panel open on desktop: keep the right side clear */
+body.panel-open .hud__br,
+body.panel-open .hud__tr {
+  right: calc(var(--panel-w) + 16px);
+}
+
+/* tablets */
+@media (max-width: 1100px) {
+  .stat--wide {
+    display: none;
+  }
+}
+/* phones */
+@media (max-width: 760px) {
+  .hud__tl {
+    top: 10px;
+    left: 10px;
+    padding: 8px 10px 8px 8px;
+  }
+  .brand,
+  .brand svg {
+    width: 28px;
+    height: 28px;
+  }
+  .hud__tr {
+    top: 10px;
+    right: 10px;
+  }
+  .hud__tr .stat {
+    display: none;
+  }
+  .hud__palette {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    justify-content: center;
+  }
+  .hud__palette kbd {
+    display: none;
+  }
+  .hud__bl {
+    left: 10px;
+    right: 10px;
+    bottom: calc(10px + var(--safe-b));
+    justify-content: stretch;
+  }
+  .hud-btn {
+    flex: 1;
+    min-width: 0;
+    height: 52px;
+    padding: 0 2px;
+    font-size: 10px;
+  }
+  .hud-btn[data-action="directory"] {
+    display: none;
+  }
+  .hud__br {
+    right: 10px;
+    bottom: calc(76px + var(--safe-b));
+  }
+  .minimap {
+    display: none;
+  }
+  .toolbar {
+    flex-direction: column;
+  }
+  .toolbar [data-action="fullscreen"],
+  .toolbar [data-action="help"] {
+    display: none;
+  }
+  .toolbar .icon-btn {
+    width: 44px;
+    height: 44px;
+  }
+  body.panel-open .hud__br,
+  body.panel-open .hud__tr {
+    right: 10px;
+  }
+  body.panel-open .hud__br,
+  body.panel-open .hud__bl {
+    display: none;
+  }
+}
+
+/* panel open on a mid-width screen: compact the HUD so the corners don't collide */
+@media (min-width: 761px) and (max-width: 1280px) {
+  body.panel-open .hud__tr .stat,
+  body.panel-open .minimap {
+    display: none;
+  }
+  body.panel-open .hud-btn {
+    min-width: 44px;
+    height: 44px;
+  }
+  body.panel-open .hud-btn span {
+    display: none;
+  }
+  body.panel-open .hud__br .toolbar {
+    flex-direction: column;
+  }
+}
+@media (min-width: 761px) {
+  body.panel-open .toast {
+    left: calc((100% - var(--panel-w)) / 2);
+  }
+}

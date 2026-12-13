@@ -1,10 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import WaterdropIcon from "~icons/solar/waterdrop-bold-duotone";
-import { getCount, hitCount } from "../lib/counters";
+import { getWaterings, water as waterPatch } from "../lib/counters";
 import { gsap, MOTION_OK } from "../lib/motion";
 import SplitText from "./SplitText";
 
-const KEY = "total-clicks"; // kept from the old CLICK ME counter
 const LOCAL_KEY = "patch:my-waterings";
 
 export default function Patch() {
@@ -14,7 +13,7 @@ export default function Patch() {
 
   useEffect(() => {
     let live = true;
-    getCount(KEY)
+    getWaterings()
       .then((v) => live && (setTotal(v), setStatus("ready")))
       .catch(() => live && setStatus("offline"));
     return () => {
@@ -51,7 +50,7 @@ export default function Patch() {
   async function water() {
     setStatus("watering");
     try {
-      const v = await hitCount(KEY);
+      const v = await waterPatch();
       setTotal(v);
       setMine((m) => {
         localStorage.setItem(LOCAL_KEY, String(m + 1));

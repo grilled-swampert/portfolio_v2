@@ -1,0 +1,11 @@
+{
+  "name": "nexus-city",
+  "version": "1.0.0",
+  "private": true,
+  "description": "crisplettuce: an isometric city-builder portfolio. Vanilla JS + Phaser 3, no build step.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  }
+}

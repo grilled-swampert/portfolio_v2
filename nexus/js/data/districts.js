@@ -1,0 +1,126 @@
+// The six districts plus the Commons. Each occupies one or more 12x12 city blocks, named
+// [column, row] ([0,0] is the north corner at the default camera angle). Where each block
+// actually sits on the map is set in CONFIG.LAYOUT.BLOCKS (js/config.js).
+//
+// lots: empty plots the city can grow into. When a project in projects.js names a
+// district but no building, the city puts a new building on the district's next free lot.
+// Positions are local to the block: 0 and 11 are the sidewalk ring, 1..10 is buildable.
+
+export const districts = [
+  {
+    id: "engineering",
+    name: "Engineering District",
+    short: "Engineering",
+    color: "#6E9BC7",
+    blocks: [[0, 0]],
+    style: "modern",
+    summary: "Where the systems that move data around get designed, built and kept running.",
+    topics: ["Python", "FastAPI", "Databases", "APIs", "System architecture", "Distributed systems"],
+    lots: [{ at: [6, 6], size: [3, 3] }],
+  },
+  {
+    id: "intelligence",
+    name: "Intelligence District",
+    short: "Intelligence",
+    color: "#9A8BD0",
+    blocks: [[1, 0]],
+    style: "glass",
+    summary: "AI and machine learning: retrieval, agents, automation and models that see.",
+    topics: [
+      "LLM applications",
+      "RAG and GraphRAG",
+      "AI agents",
+      "Workflow automation",
+      "Generative AI",
+      "Computer vision",
+    ],
+    lots: [{ at: [7, 6], size: [3, 3] }],
+  },
+  {
+    id: "financial",
+    name: "Financial District",
+    short: "Finance",
+    color: "#D8A84E",
+    blocks: [[2, 0]],
+    style: "tower",
+    summary: "Markets, asset management and the research that sits behind an investment decision.",
+    topics: [
+      "Asset management",
+      "ETF research",
+      "Financial markets",
+      "Investment research",
+      "Financial engineering",
+    ],
+    lots: [{ at: [6, 6], size: [3, 3] }],
+  },
+  {
+    id: "research",
+    name: "Research Quarter",
+    short: "Research",
+    color: "#58AE9E",
+    blocks: [
+      [2, 1],
+      [2, 2],
+    ],
+    style: "lab",
+    summary: "Probability, statistics and the quantitative side of finance. Still being built out.",
+    topics: [
+      "Probability",
+      "Statistics",
+      "Quantitative research",
+      "Volatility modelling",
+      "Computational finance",
+      "Optimisation",
+    ],
+    lots: [
+      { at: [6, 6], size: [3, 3] },
+      { block: [2, 2], at: [1, 1], size: [3, 3] },
+      { block: [2, 2], at: [6, 1], size: [3, 3] },
+      { block: [2, 2], at: [1, 6], size: [3, 3] },
+      { block: [2, 2], at: [6, 6], size: [4, 4] },
+    ],
+  },
+  {
+    id: "knowledge",
+    name: "Knowledge Quarter",
+    short: "Knowledge",
+    color: "#C9825F",
+    blocks: [[0, 1]],
+    style: "classic",
+    summary: "Education and continuous learning: the university, the library and the archives.",
+    topics: [
+      "KJ Somaiya College of Engineering",
+      "Academic achievements",
+      "Certifications",
+      "Books",
+      "Technical learning",
+    ],
+    lots: [{ at: [7, 6], size: [3, 3] }],
+  },
+  {
+    id: "hq",
+    name: "Central Headquarters",
+    short: "HQ",
+    color: "#FF873E",
+    blocks: [[1, 1]],
+    style: "tower",
+    summary: "Professional identity: who I am, where I've worked, and how to reach me.",
+    topics: ["About me", "Work experience", "Education", "Resume", "Contact details"],
+    lots: [],
+  },
+  {
+    id: "commons",
+    name: "The Commons",
+    short: "Commons",
+    color: "#76A65E",
+    blocks: [
+      [0, 2],
+      [1, 2],
+    ],
+    style: "kiosk",
+    summary: "Parks, a lake and a few things worth clicking on.",
+    topics: [],
+    lots: [{ block: [1, 2], at: [1, 1], size: [2, 2] }],
+    isCommons: true,
+  },
+];

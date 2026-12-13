@@ -5,7 +5,7 @@ import reactHooks from "eslint-plugin-react-hooks";
 import { defineConfig, globalIgnores } from "eslint/config";
 
 export default defineConfig([
-  globalIgnores(["dist"]),
+  globalIgnores(["dist", "nexus/vendor"]),
   {
     files: ["**/*.{js,mjs,cjs,jsx}"],
     extends: [

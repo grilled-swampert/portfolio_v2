@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>crisplettuce</title>
+    <meta
+      name="description"
+      content="crisplettuce: the interactive portfolio of a software and applied AI engineer, built as an isometric pixel city where every building is a piece of work."
+    />
+    <meta name="author" content="crisplettuce" />
+    <meta name="theme-color" content="#0B1424" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="crisplettuce" />
+    <meta property="og:description" content="An explorable city portfolio by crisplettuce." />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="crisplettuce" />
+    <meta name="twitter:description" content="An explorable city portfolio by crisplettuce." />
+    <link rel="icon" href="assets/ui/favicon.svg" type="image/svg+xml" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "crisplettuce",
+        "jobTitle": "Software & Applied AI Engineer",
+        "address": { "@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN" },
+        "alumniOf": "K. J. Somaiya College of Engineering",
+        "sameAs": ["https://github.com/grilled-swampert", "https://www.linkedin.com/in/swapnil-ranadive-crispy/"]
+      }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Press+Start+2P&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/main.css" />
+    <link rel="stylesheet" href="css/city.css" />
+    <link rel="stylesheet" href="css/hud.css" />
+    <link rel="stylesheet" href="css/panels.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#classic" data-action="classic">Skip to the text portfolio</a>
+
+    <main id="app" aria-label="crisplettuce city">
+      <div id="game" class="city-canvas" role="application" aria-label="Interactive city map. Use the building directory or Ctrl+K to navigate with the keyboard."></div>
+      <div id="labels" class="city-labels" aria-hidden="true"></div>
+      <div id="tooltip" class="tooltip" role="tooltip" hidden></div>
+      <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+      <div id="hud" class="hud" hidden></div>
+      <aside id="panel" class="panel" aria-labelledby="panel-title" hidden></aside>
+      <div id="intro" class="intro"></div>
+      <div id="modal-root"></div>
+      <div id="loading" class="loading" aria-live="polite">
+        <span class="pixel-label">Surveying the city…</span>
+      </div>
+    </main>
+
+    <section id="classic" class="classic" hidden aria-label="Text portfolio"></section>
+
+    <noscript>
+      <div class="noscript">
+        <h1>crisplettuce — Software &amp; Applied AI Engineer</h1>
+        <p>
+          crisplettuce is an interactive city portfolio and needs JavaScript. In short: I build AI systems that hold up
+          outside the demo — retrieval backends, data pipelines, and the CI/CD that ships them.
+        </p>
+        <ul>
+          <li><a href="https://github.com/grilled-swampert">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/swapnil-ranadive-crispy/">LinkedIn</a></li>
+          <li>
+            <a href="https://drive.google.com/file/d/1PYeu5RQ7j1iIo1yBSMnffvjR8B-DtpG-/view?usp=sharing">Resume</a>
+          </li>
+        </ul>
+      </div>
+    </noscript>
+
+    <script src="vendor/phaser.min.js"></script>
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>

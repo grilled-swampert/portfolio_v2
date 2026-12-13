@@ -5,6 +5,7 @@ import DocumentIcon from "~icons/solar/document-text-linear";
 import { person, pitch } from "../content";
 import { gsap, MOTION_OK, ease } from "../lib/motion";
 import SplitText from "./SplitText";
+import HeroGarden from "./HeroGarden";
 
 const INTRO_SEEN = "patch:intro-seen";
 
@@ -64,6 +65,7 @@ export default function Hero() {
       aria-labelledby="hero-title"
       className="relative overflow-hidden bg-loam text-heart"
     >
+      <HeroGarden />
       <div
         aria-hidden="true"
         // Spans only the soil below the buttons (bottom padding + soil line)
@@ -108,10 +110,10 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* Soil line: the page grows from soil (above) into light (below). */}
+      {/* Soil line: the garden fades from soil into the light page below. */}
       <div
         aria-hidden="true"
-        className="h-24 bg-gradient-to-b from-loam to-heart sm:h-32"
+        className="relative h-24 bg-gradient-to-b from-loam/0 to-heart sm:h-32"
       />
     </section>
   );

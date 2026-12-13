@@ -99,7 +99,8 @@ The Among Us crewmate, the Leaflet map, the random-word logo plus the exposed AP
 
 1. **Foundation:** set up git, clean up, `content.js`, fix the data (logos, dates, copy), design tokens and type, semantic static page with all real content, routing with `<Link>`.
 2. **Motion:** Lenis + ScrollTrigger wiring, the hero intro timeline, section reveals, the growth-rings pin, the project plot stack, page transitions, reduced-motion paths.
-3. **Hero garden:** the Three.js leaf field, cursor wind, a lettuce sized by a "growth" value, and the poster fallback.
+3. **Hero garden:** *Superseded, see section 10.* A realistic Three.js leaf field was built and dropped for the papercraft farm walk.
+3a. **Farm walk (papercraft):** the test card is done. Next: the farm map, the scroll walk, the stops and their cards, and the static fallback. Details in section 10.
 4. **The Patch backend:** Worker + Durable Object, watering, live stats, daily harvest + log, your plant.
 5. **Presence:** live seedling cursors, "N tending now".
 6. **Guest sprouts + season** (optional).
@@ -137,3 +138,80 @@ Decided (2026-12-06):
 
 Still open:
 - The bomb text: keep it as a garden event (for example "a storm passes" that scatters the words), or cut it? Decide later.
+
+---
+
+## 10. Direction change (Dec 2026): the farm walk
+
+Swap didn't like the realistic hero garden and chose a handcrafted papercraft look (the `papercraft` skill,
+xikhar/papercraft, MIT; its kit is vendored in `src/papercraft/lib` and `src/papercraft/harness.js`). The whole
+portfolio becomes a walk through a small pop-up paper farm.
+
+**How it works.** A full-screen pop-up diorama stays fixed behind the page. Scrolling walks a small paper farmer
+down a curving lane, and the camera follows. Each stop's pieces fold up as the farmer reaches it, and its content
+unfolds as a paper card. The card is ordinary HTML, so it's readable, selectable and indexable. Free roaming (arrow
+keys, WASD or tap to walk) can come later as an extra "Wander the farm" mode.
+
+**The stops, in walking order**
+
+| Stop | What stands there | Content |
+|---|---|---|
+| The gate | a signboard on the farm gate, a mailbox, a row marker | name, pitch, "Start walking" |
+| The shared lettuce | the big lettuce in its own bed, a watering can, fresh seedlings | the watering count, the Water button, what the patch is |
+| Work rows | three crop beds, one per job, each with a row marker | role, dates, headline number, bullets |
+| The potting shed | a shed with shelves of seed packets, one per project | featured projects; a link to all of them |
+| The barn | a small barn with a ribbon on the fence | education |
+| The scarecrow | a scarecrow holding a paper | about and the resume link |
+| The mailbox | a mailbox at the lane's end, its flag goes up after you send | contact form and email |
+
+**Rules**
+- **Accessibility:** the content stays in the DOM in reading order (one HTML card per stop) and keyboard-reachable;
+  the canvas is decorative (`aria-hidden`).
+- **Reduced motion, no WebGL or data saver:** the same cards over still frames of each stop, rendered from the
+  scene, with no walk.
+- **Phones:** a tall frame (the skill's formats guidance); cards dock at the bottom of the screen.
+- **Loading:** three.js and the kit load lazily after the first paint; the first screen is the gate card on a
+  poster frame.
+- **Budget:** about 250 KB gzipped for three.js plus the kit, and printing the pieces costs about 1-3 s on load,
+  spread over idle time and printed near-first.
+- **Live layer:** phases 4-6 still apply. Other visitors walk the farm as small figures (presence), and waterings
+  grow the shared lettuce.
+
+**Revised build order**
+1. Farm map: the lane, the beds, the ground print, and where each stop sits.
+2. The scroll walk: scroll progress drives the farmer along the lane and the camera follows; the stops fold up as
+   the farmer reaches them.
+3. The pieces, designed per stop (about 15-20 kinds), each proven on the test card first.
+4. The HTML cards anchored to the stops; the reduced-motion and phone versions.
+5. Replace the current React home page with the walk (the projects page stays a plain list).
+6. Then phases 4-7 as before.
+
+**Status (6 Dec 2026)**
+- Steps 1 and 2 have a working prototype in `src/papercraft/patch-scene.js`, viewed at `/papercraft-test.html` (dev only).
+  - Scroll the page to walk. `?u=0..1` holds one point on the walk; `?frame=3` is for headless captures.
+  - The layout: an S-shaped lane, 5 beds and 7 stops, each with a first-pass piece:
+    - gateposts, fences and a signboard;
+    - the big lettuce, with seedlings and a watering can;
+    - three lettuce beds;
+    - a potting shed (box fold);
+    - a red barn (box fold);
+    - a scarecrow;
+    - a mailbox with its flag up.
+  - The farmer is a small paper model; his legs swing as he walks.
+  - Pieces fold up as the farmer comes within reach and fold flat again when you scroll back.
+  - The camera leans toward each stop's landmark, more on phones.
+- Still thin: the sharp band is mostly bare soil (measure.py barePct ~86 against a target of <=58). Each stop needs a
+  group of 4-8 different pieces, and the lane end needs a finish.
+- Performance was measured on this machine's GPU (AMD Radeon integrated). The method: headless Chrome with
+  `--use-angle=d3d11 --enable-gpu`, opening `/papercraft-test.html?bench`, which scrolls the whole walk in 12 s and logs
+  `BENCH {...}`. The in-app browser pane throttles every page to ~1.5 fps, so it can't measure this.
+  - Before: 44 fps at 1600x900, and 12 fps on a density-2 (retina) screen. The cost grows with pixel count (the lens
+    post and the soft shadows).
+  - Fix: the harness now takes `maxPixels` (set to 1.5 M), which lowers the pixel ratio past that budget. Result:
+    ~47-56 fps at density 2, ~56 fps at 1600x900, ~40-50 fps at a phone's size and density (simulated on a desktop GPU,
+    not a real phone). Half the frames hit 60 fps; 1 in 20 takes 33-50 ms.
+  - The 4096 shadow map costs little once the budget is in place, so it stays.
+  - Build time: 4.4 s, then 2 s, blocking the page. Repeated pieces (bed lettuces, tufts, fences, bales) now print
+    once and are reused. What's left: the ground print ~0.5 s, one-off pieces ~1 s, the harness setup.
+  - To do: load the walk after the page's first paint behind a still frame, and test on a real phone.
+
